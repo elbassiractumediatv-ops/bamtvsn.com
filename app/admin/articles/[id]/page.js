@@ -63,7 +63,7 @@ export default async function EditArticlePage({ params, searchParams }) {
                 {existingImages.map((image, index) => {
                   const alt = image.tag.match(/alt=["']([^"']*)["']/i)?.[1] || 'Photo ' + (index + 1);
                   return (
-                    <label key={\`\${image.src}-\${index}\`} style={{display:'flex',gap:10,alignItems:'center'}}>
+                    <label key={image.src + '-' + index} style={{display:'flex',gap:10,alignItems:'center'}}>
                       <input type="checkbox" name="remove_gallery_images" value={image.src} />
                       <img src={image.src} alt={alt} style={{width:96,height:72,objectFit:'cover',borderRadius:8}} />
                       <span>Supprimer cette photo</span>
