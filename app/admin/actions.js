@@ -43,7 +43,7 @@ export async function requestPasswordResetAction(form) {
   }
   const { supabase } = await getAdminUser();
   await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: 'https://bamtvsn.com/admin/reset-password',
+    redirectTo: 'https://www.bamtvsn.com/admin/reset-password',
   });
   // Réponse identique qu'un compte existe ou non : empêche l'énumération des administrateurs.
   redirect('/admin/forgot-password?sent=1');
