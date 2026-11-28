@@ -4,6 +4,20 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Keep older shared article URLs working and send them to the canonical route.
+[[redirects]]
+  from = "/article/*"
+  to = "/actualites/:splat"
+  status = 301
+  force = true
+
+# Provide a conventional favicon URL using the existing BAM TV SN icon.
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/icon.svg"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/admin/*"
   [headers.values]
@@ -13,7 +27,6 @@
   for = "/admin"
   [headers.values]
     Cache-Control = "private, no-store"
-
 
 [[headers]]
   for = "/*"
