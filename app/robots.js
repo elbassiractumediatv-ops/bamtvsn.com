@@ -5,7 +5,7 @@ export default function robots() {
       allow: '/',
       disallow: ['/admin', '/api/'],
     },
-    sitemap: 'https://bamtvsn.com/sitemap.xml',
-    host: 'https://bamtvsn.com',
+    sitemap: 'https://www.bamtvsn.com/sitemap.xml',
+    host: 'https://www.bamtvsn.com',
   };
 }
