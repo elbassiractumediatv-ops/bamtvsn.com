@@ -2,7 +2,7 @@ import { getArticles, getVideos } from '@/lib/content';
 
 export const dynamic = 'force-dynamic';
 
-const SITE = 'https://www.bamtvsn.com';
+const SITE = 'https://bamtvsn.com';
 
 export default async function sitemap() {
   const fixed = [
