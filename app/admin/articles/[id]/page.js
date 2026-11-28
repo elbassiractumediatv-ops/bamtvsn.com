@@ -53,7 +53,7 @@ export default async function EditArticlePage({ params, searchParams }) {
               <input name="cover_url" type="url" defaultValue={article.cover_url || ''} placeholder="https://…" />
             </label>
           </div>
-          <label>Ajouter plusieurs photos dans l’article
+          {existingImages.length > 0 && <fieldset style={{border:'1px solid var(--line, #ddd)',borderRadius:10,padding:16}}><legend>Photographies déjà intégrées ({existingImages.length})</legend><div className=\"admin-grid\">{existingImages.map((image, index) => { const alt = image.tag.match(/alt=[\"']([^\"']*)[\"']/i)?.[1] || `Photo ${index + 1}`; return <label key={`${image.src}-${index}`} style={{display:'flex',gap:10,alignItems:'center'}}><input type=\"checkbox\" name=\"remove_gallery_images\" value={image.src} /><img src={image.src} alt={alt} style={{width:96,height:72,objectFit:'cover',borderRadius:8}} /><span>Supprimer cette photo</span></label>; })}</div><small>Cochez les photos à retirer de l’article. Les autres seront conservées.</small></fieldset>}\n          <label>Ajouter plusieurs photos dans l’article
             <input name="gallery_files" type="file" accept="image/jpeg,image/png,image/webp" multiple />
             <small>Jusqu’à 8 photos par enregistrement. Elles seront ajoutées à la fin du texte avec une légende basée sur leur nom de fichier. Vous pourrez ensuite déplacer ou supprimer les blocs photo dans le texte.</small>
           </label>
