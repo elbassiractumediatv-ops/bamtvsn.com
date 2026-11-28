@@ -16,4 +16,4 @@ Ouvrir `/admin` et se connecter avec le compte dont l’UUID figure dans `public
 
 ## Netlify
 
-Le projet se construit avec `npm run build`. Configurer l’environnement Netlify avec l’URL Supabase et la clé publishable sur les contextes Builds et Functions. Le domaine de production reste `bamtvsn.com`.
+Le projet se construit avec `npm run build`. Configurer l’environnement Netlify avec l’URL Supabase et la clé publishable sur les contextes Builds et Functions. Le domaine de production reste `www.bamtvsn.com`.
