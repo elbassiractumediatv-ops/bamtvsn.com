@@ -272,3 +272,83 @@ export async function deleteAdvertisementAction(form) {
   revalidatePath('/admin/publicites');
   redirect('/admin/publicites?deleted=1');
 }
+
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[char]));
+}
+
+async function uploadArticleImage(supabase, file, folder) {
+  const allowed = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+  const extension = allowed[file.type];
+  if (!extension || file.size <= 0 || file.size > 8 * 1024 * 1024 ||
+      !(await validImageSignature(file, file.type))) return null;
+  const path = `${folder}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+  const { error } = await supabase.storage.from('articles').upload(path, file, {
+    contentType: file.type, cacheControl: '31536000', upsert: false
+  });
+  if (error) return null;
+  return supabase.storage.from('articles').getPublicUrl(path).data.publicUrl;
+}
+
+export async function updateArticleAction(form) {
+  const { supabase } = await requireAdmin();
+  const id = val(form, 'id');
+  const title = val(form, 'title');
+  const excerpt = val(form, 'excerpt');
+  let content = val(form, 'content');
+  const categoryId = val(form, 'category_id');
+  const status = val(form, 'status') === 'published' ? 'published' : 'draft';
+  const coverInput = val(form, 'cover_url');
+  const coverFile = form.get('cover_file');
+  const galleryFiles = form.getAll('gallery_files').filter((file) => file instanceof File && file.size > 0);
+
+  if (!validUuid(id) || title.length < 3 || !within(title, 200) ||
+      !within(excerpt, 400) || !content || !within(content, 100000) ||
+      !validUuid(categoryId) || !validUrl(coverInput) || galleryFiles.length > 8) {
+    redirect('/admin/articles?error=invalid');
+  }
+
+  const { data: category } = await supabase.from('categories')
+    .select('id').eq('id', categoryId).eq('type', 'article').maybeSingle();
+  if (!category) redirect(`/admin/articles/${id}?error=category`);
+
+  let cover = coverInput || null;
+  if (coverFile instanceof File && coverFile.size > 0) {
+    cover = await uploadArticleImage(supabase, coverFile, 'banners');
+    if (!cover) redirect(`/admin/articles/${id}?error=cover`);
+  }
+
+  if (galleryFiles.length) {
+    const figures = [];
+    for (const file of galleryFiles) {
+      const url = await uploadArticleImage(supabase, file, 'gallery');
+      if (!url) redirect(`/admin/articles/${id}?error=gallery`);
+      const caption = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 120);
+      figures.push(`<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(caption || title)}"><figcaption>${escapeHtml(caption || title)}</figcaption></figure>`);
+    }
+    content = `${content}\n\n${figures.join('\n')}`;
+  }
+
+  if (!within(content, 120000)) redirect(`/admin/articles/${id}?error=content`);
+  const { data: existing, error: readError } = await supabase.from('articles')
+    .select('slug,status,published_at').eq('id', id).maybeSingle();
+  if (readError || !existing) redirect('/admin/articles?error=missing');
+
+  const publishedAt = status === 'published'
+    ? (existing.status === 'published' && existing.published_at ? existing.published_at : new Date().toISOString())
+    : null;
+  const { error } = await supabase.from('articles').update({
+    title, excerpt: excerpt || null, content, cover_url: cover,
+    category_id: categoryId, status, published_at: publishedAt
+  }).eq('id', id);
+  if (error) redirect(`/admin/articles/${id}?error=save`);
+
+  revalidatePath('/');
+  revalidatePath('/actualites');
+  revalidatePath(`/actualites/${existing.slug}`);
+  revalidatePath('/admin/articles');
+  redirect(`/admin/articles/${id}?saved=1`);
+}
