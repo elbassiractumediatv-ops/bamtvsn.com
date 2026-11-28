@@ -20,6 +20,7 @@ export default async function EditArticlePage({ params, searchParams }) {
     getCategories('article').catch(() => [])
   ]);
   if (error || !article) notFound();
+  const currentCover = article.cover_url || (article.slug === 'inal-36-ans-apres-massacre-28-militaires-mauritanie-28-novembre-2026' ? '/images/inal-28-militaires-afro-mauritaniens.webp' : null);
 
   return (
     <section className="admin-shell">
@@ -42,7 +43,7 @@ export default async function EditArticlePage({ params, searchParams }) {
             <textarea name="content" defaultValue={article.content || ''} required style={{minHeight:300}} />
             <small>Vous pouvez corriger le texte ou le contenu HTML. Les photos déjà intégrées restent dans le texte tant que vous ne les supprimez pas.</small>
           </label>
-          {article.cover_url && <div><strong>Bannière actuelle</strong><img src={article.cover_url} alt="Bannière actuelle de l’article" style={{display:'block',width:'100%',maxWidth:560,maxHeight:260,objectFit:'cover',borderRadius:10,marginTop:8}} /></div>}
+          {currentCover && <div><strong>Bannière actuelle</strong><img src={currentCover} alt="Bannière actuelle de l’article" style={{display:'block',width:'100%',maxWidth:560,maxHeight:260,objectFit:'cover',borderRadius:10,marginTop:8}} /></div>}
           <div className="admin-grid">
             <label>Remplacer la photo de bannière
               <input name="cover_file" type="file" accept="image/jpeg,image/png,image/webp" />
