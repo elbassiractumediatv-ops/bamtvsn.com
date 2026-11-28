@@ -61,7 +61,7 @@ export default async function EditArticlePage({ params, searchParams }) {
               <legend>Photographies déjà intégrées ({existingImages.length})</legend>
               <div className="admin-grid">
                 {existingImages.map((image, index) => {
-                  const alt = image.tag.match(/alt=["']([^"']*)["']/i)?.[1] || \`Photo \${index + 1}\`;
+                  const alt = image.tag.match(/alt=["']([^"']*)["']/i)?.[1] || 'Photo ' + (index + 1);
                   return (
                     <label key={\`\${image.src}-\${index}\`} style={{display:'flex',gap:10,alignItems:'center'}}>
                       <input type="checkbox" name="remove_gallery_images" value={image.src} />
