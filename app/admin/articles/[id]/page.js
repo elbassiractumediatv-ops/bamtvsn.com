@@ -20,6 +20,9 @@ export default async function EditArticlePage({ params, searchParams }) {
     getCategories('article').catch(() => [])
   ]);
   if (error || !article) notFound();
+  const existingImages = [...(article.content || '').matchAll(/<img\b[^>]*src=["']([^"']+)["'][^>]*>/gi)]
+    .map((match) => ({ src: match[1], tag: match[0] }))
+    .filter((image) => image.src.startsWith('https://') || image.src.startsWith('/'));
   const currentCover = article.cover_url || (article.slug === 'inal-36-ans-apres-massacre-28-militaires-mauritanie-28-novembre-2026' ? '/images/inal-28-militaires-afro-mauritaniens.webp' : null);
 
   return (
@@ -53,6 +56,24 @@ export default async function EditArticlePage({ params, searchParams }) {
               <input name="cover_url" type="url" defaultValue={article.cover_url || ''} placeholder="https://…" />
             </label>
           </div>
+          {existingImages.length > 0 && (
+            <fieldset style={{border:'1px solid var(--line, #ddd)',borderRadius:10,padding:16}}>
+              <legend>Photographies déjà intégrées ({existingImages.length})</legend>
+              <div className="admin-grid">
+                {existingImages.map((image, index) => {
+                  const alt = image.tag.match(/alt=["']([^"']*)["']/i)?.[1] || 'Photo ' + (index + 1);
+                  return (
+                    <label key={image.src + '-' + index} style={{display:'flex',gap:10,alignItems:'center'}}>
+                      <input type="checkbox" name="remove_gallery_images" value={image.src} />
+                      <img src={image.src} alt={alt} style={{width:96,height:72,objectFit:'cover',borderRadius:8}} />
+                      <span>Supprimer cette photo</span>
+                    </label>
+                  );
+                })}
+              </div>
+              <small>Cochez les photos à retirer de l’article. Les autres seront conservées.</small>
+            </fieldset>
+          )}
           <label>Ajouter plusieurs photos dans l’article
             <input name="gallery_files" type="file" accept="image/jpeg,image/png,image/webp" multiple />
             <small>Jusqu’à 8 photos par enregistrement. Elles seront ajoutées à la fin du texte avec une légende basée sur leur nom de fichier. Vous pourrez ensuite déplacer ou supprimer les blocs photo dans le texte.</small>
