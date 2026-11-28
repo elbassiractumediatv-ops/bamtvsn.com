@@ -19,7 +19,7 @@ export default function ArticleCover({ article, className = '', loading = 'lazy'
           <span className="article-cover-brand">BAM <b>TV</b> SN</span>
           <span className="article-cover-category">{category}</span>
           <strong>{article?.title || 'Actualité'}</strong>
-          <small>{published} · www.bamtvsn.com</small>
+          <small>{published} · bamtvsn.com</small>
         </div>
       );
     }
@@ -29,7 +29,7 @@ export default function ArticleCover({ article, className = '', loading = 'lazy'
         <span className="article-cover-brand">BAM <b>TV</b> SN</span>
         <span className="article-cover-category">{category}</span>
         <strong>{article?.title || 'Actualité'}</strong>
-        <small>{published} · www.bamtvsn.com</small>
+        <small>{published} · bamtvsn.com</small>
       </div>
     );
   }
