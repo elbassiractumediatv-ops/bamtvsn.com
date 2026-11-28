@@ -303,7 +303,8 @@ export async function updateArticleAction(form) {
   const status = val(form, 'status') === 'published' ? 'published' : 'draft';
   const coverInput = val(form, 'cover_url');
   const coverFile = form.get('cover_file');
-  const galleryFiles = form.getAll('gallery_files').filter((file) => file instanceof File && file.size > 0);\n  const removeImages = form.getAll('remove_gallery_images').filter((url) => typeof url === 'string' && url.length > 0 && url.length <= 2048);
+  const galleryFiles = form.getAll('gallery_files').filter((file) => file instanceof File && file.size > 0);
+  const removeImages = form.getAll('remove_gallery_images').filter((url) => typeof url === 'string' && url.length > 0 && url.length <= 2048);
 
   if (!validUuid(id) || title.length < 3 || !within(title, 200) ||
       !within(excerpt, 400) || !content || !within(content, 100000) ||
@@ -321,7 +322,16 @@ export async function updateArticleAction(form) {
     if (!cover) redirect(`/admin/articles/${id}?error=cover`);
   }
 
-  if (removeImages.length) {\n    content = content.replace(/<figure\\b[\\s\\S]*?<\\/figure>/gi, (figure) =>\n      removeImages.some((url) => figure.includes(url)) ? '' : figure\n    );\n    content = content.replace(/<img\\b[^>]*>/gi, (image) =>\n      removeImages.some((url) => image.includes(url)) ? '' : image\n    );\n  }\n\n  if (galleryFiles.length) {
+  if (removeImages.length) {
+    content = content.replace(/<figure\b[\s\S]*?<\/figure>/gi, (figure) =>
+      removeImages.some((url) => figure.includes(url)) ? '' : figure
+    );
+    content = content.replace(/<img\b[^>]*>/gi, (image) =>
+      removeImages.some((url) => image.includes(url)) ? '' : image
+    );
+  }
+
+  if (galleryFiles.length) {
     const figures = [];
     for (const file of galleryFiles) {
       const url = await uploadArticleImage(supabase, file, 'gallery');
