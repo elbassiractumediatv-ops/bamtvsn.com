@@ -329,7 +329,7 @@ export async function updateArticleAction(form) {
       const caption = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 120);
       figures.push(`<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(caption || title)}"><figcaption>${escapeHtml(caption || title)}</figcaption></figure>`);
     }
-    content = `${content}\\n\\n${figures.join('\\n')}`;
+    content = `${content}\n\n${figures.join('\n')}`;
   }
 
   if (!within(content, 120000)) redirect(`/admin/articles/${id}?error=content`);
