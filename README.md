@@ -16,4 +16,4 @@ Ouvrir `/admin` et se connecter avec le compte dont l’UUID figure dans `public
 
 ## Netlify
 
-Le projet se construit avec `npm run build`. Configurer l’environnement Netlify avec l’URL Supabase et la clé publishable sur les contextes Builds et Functions. Le domaine de production reste `www.bamtvsn.com`.
+Le projet se construit avec `npm run build`. Configurer l’environnement Netlify avec l’URL Supabase et la clé publishable sur les contextes Builds et Functions. Le domaine officiel unique est `www.bamtvsn.com`. Les bannières, affiches, miniatures, métadonnées SEO, liens de partage et applications doivent utiliser exclusivement `https://www.bamtvsn.com`. Ne jamais afficher ni publier une URL `netlify.app` ou `www.bamtv.sn`.
