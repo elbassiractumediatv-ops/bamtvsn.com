@@ -326,7 +326,7 @@ export async function updateArticleAction(form) {
     for (const file of galleryFiles) {
       const url = await uploadArticleImage(supabase, file, 'gallery');
       if (!url) redirect(`/admin/articles/${id}?error=gallery`);
-      const caption = file.name.replace(/\\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 120);
+      const caption = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 120);
       figures.push(`<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(caption || title)}"><figcaption>${escapeHtml(caption || title)}</figcaption></figure>`);
     }
     content = `${content}\\n\\n${figures.join('\\n')}`;
