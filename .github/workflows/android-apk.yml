@@ -32,7 +32,7 @@ jobs:
         run: npm install
       - name: Generate Android project
         working-directory: android-app
-        run: npx expo prebuild --platform android --non-interactive
+        run: CI=1 npx expo prebuild --platform android
       - name: Build installable debug APK
         working-directory: android-app/android
         run: ./gradlew assembleDebug
