@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "BAM TV SN",
+    "slug": "bam-tv-sn",
+    "scheme": "bamtvsn",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bamtvsn.app"
+    },
+    "android": {
+      "package": "com.bamtvsn.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "react-native-webview"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
