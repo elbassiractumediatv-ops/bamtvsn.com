@@ -3,7 +3,9 @@ import { getArticle } from '@/lib/content';
 import { sanitizeArticleHtml } from '@/lib/article-html';
 import ArticleCover from '@/components/ArticleCover';
 
-export const dynamic = 'force-dynamic';
+// Cache les pages d'articles côté serveur pour éviter une requête Supabase à chaque clic.
+// Les nouvelles publications et modifications apparaissent au plus tard après 60 secondes.
+export const revalidate = 60;
 
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
