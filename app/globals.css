@@ -1142,3 +1142,20 @@ body:has(.reference-home) .bam-home-ad-column .publicite-playlist-empty{min-heig
 .direct-page-player .bam-home-live-channel{color:#087344;font-size:12px}
 .direct-page-player .bam-home-live-frame{border-color:#dce7e0;box-shadow:0 8px 22px #002d201c}
 @media(max-width:850px){.direct-page-player{width:100%}.direct-page-player .bam-home-live-frame{width:100%}}
+
+
+/* BAM TV SN: offline live placeholder and functional archive pagination */
+.bam-home-live-player{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.bam-home-live-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bam-home-live-player.is-offline iframe{visibility:hidden;pointer-events:none}
+.bam-home-live-offline{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;background:radial-gradient(ellipse at center,#087b49 0%,#005b37 58%,#003b28 100%);color:#fff}
+.bam-home-live-offline strong{font-size:clamp(18px,3vw,30px);font-weight:900;letter-spacing:.04em}
+.bam-home-live-offline span{font-size:clamp(12px,1.5vw,16px);font-weight:800}
+.bam-home-live-offline small{font-size:11px;color:#d8f4e4}
+.reference-video-footer{gap:7px}
+.reference-video-footer>a:not(:last-child){position:static;display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 9px;border:1px solid #a9cdb8;border-radius:50%;background:#fff;color:#52635a;font-size:13px;font-weight:700;text-decoration:none}
+.reference-video-footer>a.is-current{background:var(--bam-green);border-color:var(--bam-green);color:#fff}
+.reference-video-footer>a:last-child{position:absolute;right:0;color:var(--bam-green);border:1px solid #a9cdb8;border-radius:20px;padding:5px 12px;font-size:10px;font-weight:800;background:#fff}
+.video-pagination{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:28px}
+.video-pagination a[aria-current="page"]{background:var(--bam-green);color:#fff;border-color:var(--bam-green)}
+.video-pagination a{min-width:36px;text-align:center}
