@@ -33,9 +33,30 @@ jobs:
       - name: Generate Android project
         working-directory: android-app
         run: CI=1 npx expo prebuild --platform android
+      - name: Embed JavaScript bundle in standalone APK
+        working-directory: android-app/android
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("app/build.gradle")
+          source = path.read_text()
+          marker = "react {"
+          if marker not in source:
+              raise SystemExit("React Gradle configuration not found; refusing to build a Metro-dependent APK.")
+          source = source.replace(marker, marker + '\\n    debuggableVariants = []', 1)
+          path.write_text(source)
+          print("Configured React Native to bundle JavaScript for debug APK.")
+          PY
       - name: Build installable debug APK
         working-directory: android-app/android
         run: ./gradlew assembleDebug
+      - name: Verify embedded JavaScript bundle
+        working-directory: android-app/android
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$APK"
+          unzip -l "$APK" | grep -E 'assets/index.android.bundle|assets/.+\.bundle'
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
