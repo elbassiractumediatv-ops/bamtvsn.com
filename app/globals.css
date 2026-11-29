@@ -1159,3 +1159,26 @@ body:has(.reference-home) .bam-home-ad-column .publicite-playlist-empty{min-heig
 .video-pagination{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:28px}
 .video-pagination a[aria-current="page"]{background:var(--bam-green);color:#fff;border-color:var(--bam-green)}
 .video-pagination a{min-width:36px;text-align:center}
+
+/* Statistiques de fréquentation — administration */
+.analytics-panel{background:#fbfcfd;border:1px solid #e5e9ee;border-radius:9px;padding:22px;margin:20px 0 26px}
+.analytics-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:17px}
+.analytics-heading .eyebrow{margin-bottom:5px}
+.analytics-heading h2{font:800 21px Manrope,sans-serif;margin:0 0 4px}
+.analytics-heading p:not(.eyebrow){font-size:12px;color:var(--muted);margin:0}
+.analytics-live{font-size:11px;font-weight:800;color:#17643b;background:#e6f6ec;border-radius:30px;padding:8px 12px;white-space:nowrap}
+.analytics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.analytics-card{background:white;border:1px solid var(--line);border-radius:7px;padding:14px}
+.analytics-card span{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:8px}
+.analytics-card strong{font:800 25px Manrope,sans-serif;color:var(--ink)}
+.analytics-lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.analytics-lower>div{background:#fff;border:1px solid var(--line);border-radius:7px;padding:15px;min-width:0}
+.analytics-lower h3{font:800 13px Manrope,sans-serif;margin:0 0 12px}
+.analytics-pages{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.analytics-pages li{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-bottom:1px solid #f0f2f4;padding-bottom:8px}
+.analytics-pages li span{overflow-wrap:anywhere;color:#465164}
+.analytics-pages li strong{white-space:nowrap}
+.analytics-days{display:grid;gap:6px}
+.analytics-days div{display:flex;justify-content:space-between;align-items:center;font-size:12px;background:#f5f7f8;padding:6px 9px;border-radius:4px}
+.analytics-note{font-size:11px;color:var(--muted);line-height:1.5;margin:15px 0 0}
+@media(max-width:650px){.analytics-panel{padding:15px}.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-lower{grid-template-columns:1fr}.analytics-card strong{font-size:22px}}
