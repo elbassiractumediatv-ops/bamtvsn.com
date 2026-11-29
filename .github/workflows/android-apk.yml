@@ -30,9 +30,6 @@ jobs:
       - name: Install dependencies
         working-directory: android-app
         run: npm install
-      - name: Align Expo and React Native package versions
-        working-directory: android-app
-        run: npx expo install --fix
       - name: Generate Android project
         working-directory: android-app
         run: CI=1 npx expo prebuild --platform android
