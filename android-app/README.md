@@ -1,6 +1,6 @@
 # BAM TV SN — Application Android
 
-Application mobile React Native / Expo SDK 58, pensée pour Android et connectée en ligne à la base Supabase existante du média.
+Première coque Android React Native / Expo SDK 58 qui affiche le site officiel bamtvsn.com dans une WebView sécurisée, avec navigation native Retour, gestion des erreurs réseau et ouverture des liens externes hors domaine dans le navigateur.
 
 ## Aperçu fonctionnel
 - **Accueil** : identité BAM TV SN, 4 actualités à la une et vidéos récentes
