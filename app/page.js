@@ -6,7 +6,6 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
-
 function dailyVideoSelection(items) {
   const cutoff = new Date();
   cutoff.setMonth(cutoff.getMonth() - 5);
@@ -78,7 +77,11 @@ export default async function HomePage() {
               <h3><Link href={`/videos/${video.slug}`}>{video.title}</Link></h3>
             </article>)}
           </div> : <p className="reference-empty">Les dernières vidéos seront affichées ici.</p>}
-          <div className="reference-video-footer"><span>‹　 <b>1</b>　2　3　4　›</span><Link href="/videos">Voir tout →</Link></div>
+          <nav className="reference-video-footer" aria-label="Pages des vidéos">
+            {[1,2,3,4].map(number=><Link key={number} href={`/videos?page=${number}`} aria-label={`Page ${number} des vidéos`} className={number===1?'is-current':''}>{number}</Link>)}
+            <Link href="/videos?page=2" aria-label="Page suivante">›</Link>
+            <Link href="/videos">Voir tout →</Link>
+          </nav>
         </section>
       </main>
     </div>
