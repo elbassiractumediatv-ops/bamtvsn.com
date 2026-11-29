@@ -23,8 +23,7 @@
       ]
     },
     "plugins": [
-      "expo-router",
-      "react-native-webview"
+      "expo-router"
     ],
     "experiments": {
       "typedRoutes": true
