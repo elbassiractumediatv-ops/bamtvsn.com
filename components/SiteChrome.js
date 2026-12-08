@@ -2,11 +2,18 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const newsCategories = ['Politique','Économie','Société','International','Sport','Religion','Culture','Tech & Informatique','Santé','Environnement'];
+const newsCategories = [
+  { label: 'Actualité', slug: '' },
+  { label: 'Lutte', slug: 'lutte' },
+  { label: 'Sport', slug: 'sport' },
+  { label: 'Économie', slug: 'economie' },
+  { label: 'Société', slug: 'societe' },
+];
 const videoCategories = ['Politique','Reportages','Émissions','En direct','Replay','Religieux','Sport','Culture'];
 const socials = [
   { label: 'YouTube', short: '▶', className: 'social-youtube', href: 'https://www.youtube.com/@BAMTVSN' },
   { label: 'Facebook', short: 'f', className: 'social-facebook', href: 'https://www.facebook.com/profile.php?id=103507534697163' },
+  { label: 'TikTok', short: '♪', className: 'social-tiktok', href: 'https://www.tiktok.com/@bamtvsn' },
 ];
 
 function toCategorySlug(value) {
@@ -18,9 +25,11 @@ function CategoryMenu({ title, href, categories }) {
     <div className="nav-dropdown">
       <Link href={href} className="nav-dropdown-trigger">{title}<span aria-hidden="true">⌄</span></Link>
       <div className="nav-dropdown-panel">
-        {categories.map(category => (
-          <Link key={category} href={`${href}?categorie=${toCategorySlug(category)}`}>{category}</Link>
-        ))}
+        {categories.map(category => {
+          const label = typeof category === 'string' ? category : category.label;
+          const slug = typeof category === 'string' ? toCategorySlug(category) : category.slug;
+          return <Link key={label} href={slug ? `${href}?categorie=${slug}` : href}>{label}</Link>;
+        })}
       </div>
     </div>
   );
@@ -44,7 +53,7 @@ export default function SiteChrome({ children }) {
           <div className="wrap header-bottom-inner">
             <nav className="main-nav" aria-label="Navigation principale">
               <Link href="/" className={pathname === '/' ? 'active' : ''}>Accueil</Link>
-              <CategoryMenu title="Actualités" href="/actualites" categories={newsCategories} />
+              <CategoryMenu title="Actualité" href="/actualites" categories={newsCategories} />
               <CategoryMenu title="Vidéos" href="/videos" categories={videoCategories} />
               <Link href="/publicite" className={pathname.startsWith('/publicite') ? 'active' : ''}>Publicité</Link>
               <Link href="/direct" className={pathname === '/direct' ? 'active live-nav' : 'live-nav'}><i /> En direct</Link>
@@ -61,7 +70,7 @@ export default function SiteChrome({ children }) {
           <p>L’information au cœur de nos communautés.</p>
           <div className="footlinks">
             <Link href="/actualites">Actualités</Link><Link href="/direct">En direct</Link>
-            <Link href="/videos">Vidéos</Link><Link href="/publicite">Publicité</Link><Link href="/contact">Contact</Link>
+            <Link href="/videos">Vidéos</Link><Link href="/a-propos">À propos</Link><Link href="/publicite">Publicité</Link><Link href="/contact">Contact</Link>
           </div>
           <small>© {new Date().getFullYear()} BAM TV SN</small>
         </div>
