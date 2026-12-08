@@ -18,8 +18,8 @@ export async function generateMetadata({ params }) {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', title, description, url, siteName: 'BAM TV SN', locale: 'fr_SN', publishedTime: article.published_at || undefined },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { type: 'article', title: title + ' | BAM TV SN', description, url, siteName: 'BAM TV SN', locale: 'fr_SN', publishedTime: article.published_at || undefined },
+    twitter: { card: 'summary_large_image', title: title + ' | BAM TV SN', description },
   };
 }
 
