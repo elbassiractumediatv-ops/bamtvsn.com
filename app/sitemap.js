@@ -1,4 +1,4 @@
-import { getArticles, getVideos } from '@/lib/content';
+import { getAllArticlesForSitemap, getVideos } from '@/lib/content';
 
 export const dynamic = 'force-dynamic';
 const SITE = 'https://bamtvsn.com';
@@ -14,7 +14,7 @@ export default async function sitemap() {
     { url: `${SITE}/a-propos`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${SITE}/contact`, changeFrequency: 'monthly', priority: 0.4 },
   ];
-  const [articles, videos] = await Promise.all([getArticles(10000).catch(() => []), getVideos(10000).catch(() => [])]);
+  const [articles, videos] = await Promise.all([getAllArticlesForSitemap().catch(() => []), getVideos(10000).catch(() => [])]);
   const articleUrls = articles.filter(item => item.slug).map(item => ({
     url: `${SITE}/actualites/${encodeURIComponent(item.slug)}`,
     lastModified: item.published_at ? new Date(item.published_at) : undefined,
